@@ -14,8 +14,8 @@ namespace G_Net_40_EF04.Models
         public DateTime TransactionDate { get; set; }
         public decimal Amount { get; set; }
         public string TransactionType { get; set; } = default!;
-        public string Note { get; set; }
-        public  Account Account { get; set; }
+        public string? Note { get; set; }
+        public  Account? Account { get; set; }
         public int AccountNum { get; set; }
 
     }

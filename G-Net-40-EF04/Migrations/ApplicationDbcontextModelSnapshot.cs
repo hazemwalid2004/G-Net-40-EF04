@@ -31,7 +31,6 @@ namespace G_Net_40_EF04.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountNumber"));
 
                     b.Property<string>("AccountType")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("BranchId")
@@ -39,6 +38,9 @@ namespace G_Net_40_EF04.Migrations
 
                     b.Property<DateTime>("OpeningDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("OwnerShipRole")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("currentBalance")
                         .HasColumnType("decimal(18,2)");
@@ -59,7 +61,6 @@ namespace G_Net_40_EF04.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Code"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -67,7 +68,6 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Code");
@@ -93,14 +93,12 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("AccountStatus")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<DateTime>("OwnershipStartData")
+                    b.Property<DateTime?>("OwnershipStartData")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("OwnershipType")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("accID", "custId");
@@ -119,14 +117,15 @@ namespace G_Net_40_EF04.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
-                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerType")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("DateOfBirth")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
@@ -137,7 +136,6 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -157,7 +155,6 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("FullName")
@@ -168,7 +165,6 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -205,7 +201,6 @@ namespace G_Net_40_EF04.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Note")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("TransactionDate")
@@ -285,8 +280,7 @@ namespace G_Net_40_EF04.Migrations
                 {
                     b.Navigation("accounts");
 
-                    b.Navigation("manager")
-                        .IsRequired();
+                    b.Navigation("manager");
                 });
 
             modelBuilder.Entity("G_Net_40_EF04.Models.Customer", b =>
